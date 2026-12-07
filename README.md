@@ -1,5 +1,7 @@
 # DS8001 Project: Accuracy–Memory–Time Trade-offs in Streaming Heavy-Hitter Algorithms
 
+**Authors:** Priyanka Pooladasalu and Revathi Venkatesan
+
 Compares three streaming algorithms for finding frequent items — **Misra-Gries**, **Space-Saving** and
 **Count-Min Sketch** (standard and conservative update) — against exact counting, on synthetic Zipf streams
 and real data. All algorithms are implemented from scratch in pure Python (no sketching libraries).
@@ -41,7 +43,7 @@ python run_experiments.py E3b --preset full
 python run_experiments.py E1  --preset full --workers 2
 python run_experiments.py E2  --preset full --workers 2
 python run_experiments.py E4  --preset full      # timing: run alone, nothing else running on the machine
-python run_experiments.py E6  --preset full --dataset 20ng --dataset csv:PATH:COLUMN --max-items 2000000
+python run_experiments.py E6  --preset full --dataset 20ng --max-items 2000000   # real data: 20 Newsgroups words
 
 python analyze.py                                # 4. tables + figures (also produces E5 from E1 and E2)
 ```
@@ -59,7 +61,7 @@ Command-line options: `--workers N` (parallel processes), `--n` and `--seeds` (o
 | E3b | Count-Min failure rate (error > eps·N) vs delta | `E3b_countmin_failure_rate` |
 | E4  | Update throughput, query time and memory vs stream length N | `E4_scaling` |
 | E5  | Conservative vs standard update (computed from E1 and E2) | `E5_conservative_update` |
-| E6  | Same comparison on real data | `E6_real_data` |
+| E6  | Accuracy and error on the real-world 20 Newsgroups corpus | `E6_real_data` |
 
 ### Real data (E6)
 
